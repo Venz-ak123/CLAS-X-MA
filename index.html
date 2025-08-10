@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class VIII A - SMP Negeri 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3a7bd5;
+            --secondary: #00d2ff;
+            --accent: #ff8a00;
+            --light: #f5f5f5;
+            --dark: #333;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light), #e0e0e0);
+            overflow-x: hidden;
+        }
+
+        /* Intro Animation */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease-in-out 1.5s forwards;
+        }
+
+        .intro-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite alternate;
+        }
+
+        .intro-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            animation: slideIn 1s ease;
+        }
+
+        .intro-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            animation: slideIn 0.8s ease 0.2s backwards;
+        }
+
+        .intro-loading {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            margin-top: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .intro-loading-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0%;
+            background: white;
+            animation: loadingBar 2.5s ease-in-out forwards;
+        }
+
+        /* Main Container */
+        .container {
+            display: block; /* Changed from none */
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in-out 1.5s forwards;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        .header p {
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .header-decoration {
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 20%;
+            border-radius: 2px;
+            opacity: 0.8;
+            transform: scaleX(0);
+            transform-origin: center;
+            animation: scaleIn 0.6s ease-out 0.5s forwards;
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Button Grid */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .main-button {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .main-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .main-button:hover::before {
+            width: 100%;
+        }
+
+        .main-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .button-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .button-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .button-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(58, 123, 213, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            color: var(--dark);
+            font-size: 1.2rem;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Content Pages */
+        .content-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 900;
+            transform: translateX(100%);
+            transition: transform 0.4s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .content-page.active {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .page-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .back-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 3px 10px rgba(58, 123, 213, 0.3);
+        }
+
+        .back-button:hover {
+            background: var(--secondary);
+            transform: translateX(-5px) scale(1.05);
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+        }
+
+        /* Piket Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.2s ease;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tr:hover td {
+            background-color: rgba(58, 123, 213, 0.05);
+        }
+
+        /* Students List */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .student-name {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* Lesson Schedule */
+        .lesson-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .lesson-day {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .lesson-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .lesson-item:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-time {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .lesson-subject {
+            flex-grow: 1;
+            padding: 0 15px;
+            font-weight: 500;
+        }
+
+        .lesson-teacher {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            to {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes loadingBar {
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 5px rgba(58, 123, 213, 0.3);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(58, 123, 213, 0.5);
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Discord-like Voice Chat Styles */
+        .voice-chat-container {
+            display: flex;
+            height: calc(100% - 60px);
+            margin-top: 20px;
+            background: #36393f;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .channels-sidebar {
+            width: 240px;
+            background-color: #2f3136;
+            color: white;
+            padding: 15px;
+            border-right: 1px solid #202225;
+        }
+
+        .voice-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .voice-users {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            color: white;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            background: #3d4147;
+        }
+        
+        .voice-controls {
+            background: #2f3136;
+            padding: 12px 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-top: 1px solid #202225;
+            position: sticky;
+            bottom: 0;
+        }
+
+        .control-btn {
+            background: #4f545c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: #5d6269;
+        }
+        
+        .control-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .control-btn .icon {
+            font-size: 1.3rem;
+        }
+        
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .participant {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .participant-avatar {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .sound-wave {
+            height: 20px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            border-radius: 10px;
+            margin-top: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .students-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Animation -->
+    <div class="intro-overlay">
+        <div class="intro-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="white"/>
+                <path d="M30,30 L70,30 L70,70 L30,70 Z" fill="none" stroke="var(--primary)" stroke-width="5"/>
+                <text x="50" y="55" text-anchor="middle" fill="var(--primary)" font-size="24" font-weight="bold">VIII-A</text>
+            </svg>
+        </div>
+        <h1 class="intro-title">Class Anda</h1>
+        <p class="intro-subtitle">Sekolah anda</p>
+        <div class="intro-loading">
+            <div class="intro-loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Voice Chat Page -->
+    <div class="content-page" id="voicechat-page">
+        <div class="page-header">
+            <h2 class="page-title">Obrolan Suara Kelas</h2>
+            <button class="back-button">← Kembali</button>
+        </div>
+        
+        <div class="voice-chat-container">
+            <div class="channels-sidebar">
+                <div class="channel-header">
+                    <h3>Voice Channels</h3>
+                </div>
+                <ul class="channel-list">
+                    <li class="channel-item active">
+                        # General Voice
+                    </li>
+                    <li class="channel-item">
+                        # Study Group
+                    </li>
+                    <li class="channel-item">
+                        # Homework Help
+                    </li>
+                </ul>
+            </div>
+
+            <div class="voice-main">
+                <div class="voice-users">
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <span>👤</span>
+                        </div>
+                        <div class="user-info">
+                            <span>Anda</span>
+                        </div>
+                        <div class="sound-wave"></div>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <span>A</span>
+                        </div>
+                        <div class="user-info">
+                            <span>Ani</span>
+                        </div>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <span>B</span>
+                        </div>
+                        <div class="user-info">
+                            <span>Budi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voice-controls">
+                    <div class="user-control">
+                        <div class="user-avatar">
+                            <span>👤</span>
+                        </div>
+                        <span>Anda</span>
+                    </div>
+                    <button id="mic-btn" class="control-btn">
+                        <span class="icon">🎤</span>
+                        <span>Mic On</span>
+                    </button>
+                    <button id="mute-btn" class="control-btn">
+                        <span class="icon">🔇</span> 
+                        <span>Mute</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+        <h1 class="intro-title">Class Anda</h1>
+        <p class="intro-subtitle">Sekolah anda</p>
+        <div class="intro-loading">
+            <div class="intro-loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1>Kelas anda>
+            <p>Tahun Pelajaran 2024/2025</p>
+            <div class="header-decoration"></div>
+        </div>
+
+        <div class="button-grid">
+            <div class="main-button" id="piket-btn">
+                <div class="button-icon">📅</div>
+                <h2 class="button-title">Jadwal Piket</h2>
+                <p class="button-desc">Lihat jadwal piket kelas setiap hari</p>
+            </div>
+
+            <div class="main-button" id="students-btn">
+                <div class="button-icon">👨‍🎓</div>
+                <h2 class="button-title">Daftar Murid</h2>
+                <p class="button-desc">Lihat daftar lengkap siswa kelas VIII A</p>
+            </div>
+
+            <div class="main-button" id="lessons-btn">
+                <div class="button-icon">📚</div>
+                <h2 class="button-title">Jadwal Pelajaran</h2>
+                <p class="button-desc">Lihat jadwal pelajaran dan guru pengajar</p>
+            </div>
+
+            <div class="main-button" id="voicechat-btn">
+                <div class="button-icon">🎤</div>
+                <h2 class="button-title">Obrolan Suara</h2>
+                <p class="button-desc">Berdiskusi dengan teman sekelas secara real-time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Memuat...</div>
+    </div>
+
+    <!-- Piket Page -->
+    <div class="content-page" id="piket-page">
+        <div class="page-header">
+            <h2 class="page-title">Jadwal Piket Kelas</h2>
+            <button class="back-button">← Kembali</button>
+        </div>
+        
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Hari</th>
+                    <th>Kelompok 1</th>
+                    <th>Kelompok 2</th>
+                    <th>Kelompok 3</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Senin</td>
+                    <td>Ani, Budi, Cici</td>
+                    <td>Dedi, Eka, Fani</td>
+                    <td>Gina, Hadi, Indra</td>
+                </tr>
+                <tr>
+                    <td>Selasa</td>
+                    <td>Joko, Kiki, Lina</td>
+                    <td>Mira, Nino, Oki</td>
+                    <td>Prita, Qori, Rani</td>
+                </tr>
+                <tr>
+                    <td>Rabu</td>
+                    <td>Siti, Toni, Umi</td>
+                    <td>Vina, Wati, Xena</td>
+                    <td>Yani, Zara, Aldo</td>
+                </tr>
+                <tr>
+                    <td>Kamis</td>
+                    <td>Bima, Citra, Dodi</td>
+                    <td>Eko, Fitri, Gita</td>
+                    <td>Hana, Irfan, Joni</td>
+                </tr>
+                <tr>
+                    <td>Jumat</td>
+                    <td>Kinan, Lola, Miko</td>
+                    <td>Nisa, Odi, Pina</td>
+                    <td>Rama, Sari, Tito</td>
+                </tr>
+                <tr>
+                    <td>Sabtu</td>
+                    <td>Udin, Vera, Wira</td>
+                    <td>Yoga, Zaki, Amin</td>
+                    <td>Bella, Caca, Dito</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Students Page -->
+    <div class="content-page" id="students-page">
+        <div class="page-header">
+            <h2 class="page-title">Daftar Murid Kelas VIII A</h2>
+            <button class="back-button">← Kembali</button>
+        </div>
+        
+        <div class="students-grid">
+            <div class="student-card">
+                <div class="student-avatar">A</div>
+                <div class="student-name">Ani</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">B</div>
+                <div class="student-name">Budi</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">C</div>
+                <div class="student-name">Cici</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">D</div>
+                <div class="student-name">Dedi</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">E</div>
+                <div class="student-name">Eka</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">F</div>
+                <div class="student-name">Fani</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">G</div>
+                <div class="student-name">Gina</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">H</div>
+                <div class="student-name">Hadi</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">I</div>
+                <div class="student-name">Indra</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">J</div>
+                <div class="student-name">Joko</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">K</div>
+                <div class="student-name">Kiki</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">L</div>
+                <div class="student-name">Lina</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">M</div>
+                <div class="student-name">Mira</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">N</div>
+                <div class="student-name">Nino</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">O</div>
+                <div class="student-name">Oki</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">P</div>
+                <div class="student-name">Prita</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">Q</div>
+                <div class="student-name">Qori</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">R</div>
+                <div class="student-name">Rani</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">S</div>
+                <div class="student-name">Siti</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">T</div>
+                <div class="student-name">Toni</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">U</div>
+                <div class="student-name">Umi</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">V</div>
+                <div class="student-name">Vina</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">W</div>
+                <div class="student-name">Wati</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">X</div>
+                <div class="student-name">Xena</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">Y</div>
+                <div class="student-name">Yani</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">Z</div>
+                <div class="student-name">Zara</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">A</div>
+                <div class="student-name">Aldo</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">B</div>
+                <div class="student-name">Bima</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">C</div>
+                <div class="student-name">Citra</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">D</div>
+                <div class="student-name">Dodi</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">E</div>
+                <div class="student-name">Eko</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">F</div>
+                <div class="student-name">Fitri</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">G</div>
+                <div class="student-name">Gita</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">H</div>
+                <div class="student-name">Hana</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">I</div>
+                <div class="student-name">Irfan</div>
+            </div>
+            <div class="student-card">
+                <div class="student-avatar">J</div>
+                <div class="student-name">Joni</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lessons Page -->
+    <div class="content-page" id="lessons-page">
+        <div class="page-header">
+            <h2 class="page-title">Jadwal Pelajaran</h2>
+            <button class="back-button">← Kembali</button>
+        </div>
+        
+        <div class="lesson-card">
+            <div class="lesson-day">Senin</div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.00 - 07.45</span>
+                <span class="lesson-subject">Matematika</span>
+                <span class="lesson-teacher">Ahmad</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.45 - 08.30</span>
+                <span class="lesson-subject">IPA</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">08.30 - 09.15</span>
+                <span class="lesson-subject">Bahasa Indonesia</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">09.30 - 10.15</span>
+                <span class="lesson-subject">IPS</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">10.15 - 11.00</span>
+                <span class="lesson-subject">Pendidikan Agama</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-day">Selasa</div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.00 - 07.45</span>
+                <span class="lesson-subject">Bahasa Inggris</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.45 - 08.30</span>
+                <span class="lesson-subject">Matematika</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">08.30 - 09.15</span>
+                <span class="lesson-subject">Seni Budaya</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">09.30 - 10.15</span>
+                <span class="lesson-subject">PJOK</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">10.15 - 11.00</span>
+                <span class="lesson-subject">Prakarya</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-day">Rabu</div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.00 - 07.45</span>
+                <span class="lesson-subject">IPA</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.45 - 08.30</span>
+                <span class="lesson-subject">Bahasa Indonesia</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">08.30 - 09.15</span>
+                <span class="lesson-subject">Matematika</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">09.30 - 10.15</span>
+                <span class="lesson-subject">PPKn</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-day">Kamis</div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.00 - 07.45</span>
+                <span class="lesson-subject">IPS</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.45 - 08.30</span>
+                <span class="lesson-subject">Bahasa Inggris</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">08.30 - 09.15</span>
+                <span class="lesson-subject">PJOK</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">09.30 - 10.15</span>
+                <span class="lesson-subject">Seni Budaya</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-day">Jumat</div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.00 - 07.45</span>
+                <span class="lesson-subject">Matematika</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.45 - 08.30</span>
+                <span class="lesson-subject">Pendidikan Agama</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">08.30 - 09.15</span>
+                <span class="lesson-subject">IPA</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-day">Sabtu</div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.00 - 07.45</span>
+                <span class="lesson-subject">Bahasa Indonesia</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">07.45 - 08.30</span>
+                <span class="lesson-subject">PPKn</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+            <div class="lesson-item">
+                <span class="lesson-time">08.30 - 09.15</span>
+                <span class="lesson-subject">Prakarya</span>
+                <span class="lesson-teacher">Umar</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Main buttons
+            const piketBtn = document.getElementById('piket-btn');
+            const studentsBtn = document.getElementById('students-btn');
+            const lessonsBtn = document.getElementById('lessons-btn');
+            
+            // Pages
+            const piketPage = document.getElementById('piket-page');
+            const studentsPage = document.getElementById('students-page');
+            const lessonsPage = document.getElementById('lessons-page');
+            
+            // Loading overlay
+            const loadingOverlay = document.querySelector('.loading-overlay');
+            const backButtons = document.querySelectorAll('.back-button');
+            
+            // Show loading animation
+            function showLoading() {
+                loadingOverlay.style.display = 'flex';
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 1000);
+            }
+            
+            // Navigation functions
+            function showPage(page) {
+                // Hide all pages first
+                document.querySelectorAll('.content-page').forEach(p => {
+                    p.classList.remove('active');
+                });
+                
+                // Show the selected page with loading animation
+                showLoading();
+                setTimeout(() => {
+                    page.classList.add('active');
+                }, 800);
+            }
+            
+            // Button click events
+            piketBtn.addEventListener('click', () => showPage(piketPage));
+            studentsBtn.addEventListener('click', () => showPage(studentsPage));
+            lessonsBtn.addEventListener('click', () => showPage(lessonsPage));
+            
+            // Voice Chat Button
+            const voiceChatBtn = document.getElementById('voicechat-btn');
+            const voiceChatPage = document.getElementById('voicechat-page');
+            voiceChatBtn.addEventListener('click', () => showPage(voiceChatPage));
+            
+            // Voice Chat Controls
+            const micBtn = document.getElementById('mic-btn');
+            const muteBtn = document.getElementById('mute-btn');
+            let isMicOn = true;
+            let isMuted = false;
+            
+            micBtn.addEventListener('click', () => {
+                isMicOn = !isMicOn;
+                micBtn.querySelector('.icon').textContent = isMicOn ? '🎤' : '🔇';
+                // Add actual microphone control logic here
+            });
+            
+            muteBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                muteBtn.querySelector('.icon').textContent = isMuted ? '🔊' : '🔇';
+                // Add actual mute control logic here
+            });
+            
+            // Back button events
+            backButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.content-page').forEach(p => {
+                        p.classList.remove('active');
+                    });
+                });
+            });
+            
+            // Smooth scroll for content pages
+            document.querySelectorAll('.content-page').forEach(page => {
+                page.addEventListener('scroll', function() {
+                    // Parallax effect for headers
+                    const scrollY = this.scrollTop;
+                    const header = this.querySelector('.page-header');
+                    if (scrollY > 0) {
+                        header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                    } else {
+                        header.style.boxShadow = 'none';
+                    }
+                });
+            });
+            
+            // Add hover effects to table rows
+            const tableRows = document.querySelectorAll('.schedule-table tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.01)';
+                    this.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                });
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'none';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Add hover effects to lesson cards
+            const lessonCards = document.querySelectorAll('.lesson-card');
+            lessonCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.15)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'none';
+                    this.style.boxShadow = '0 3px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Animate student cards on page load
+            setTimeout(() => {
+                const studentCards = document.querySelectorAll('.student-card');
+                studentCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 50);
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
